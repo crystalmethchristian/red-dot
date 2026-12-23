@@ -1,0 +1,84 @@
+{
+    "_generator": "tuning-to-easyeffects converter v2026.11.1-17-gfd1a6c5",
+    "output": {
+        "blocklist": [],
+        "convolver#0": {
+            "bypass": false,
+            "input-gain": 0.0,
+            "output-gain": 0.0,
+            "kernel-name": "RedDot-Personalize_User1-Warm-b98a1238",
+            "ir-width": 100,
+            "autogain": false
+        },
+        "plugins_order": [
+            "convolver#0",
+            "equalizer#1",
+            "autogain#0",
+            "limiter#0"
+        ],
+        "equalizer#1": {
+            "bypass": true,
+            "input-gain": 0.0,
+            "output-gain": 0.0,
+            "mode": "IIR",
+            "num-bands": 1,
+            "split-channels": false,
+            "left": {
+                "band0": {
+                    "frequency": 2500.0,
+                    "gain": 3.75,
+                    "mode": "RLC (BT)",
+                    "mute": false,
+                    "q": 0.7,
+                    "slope": "x1",
+                    "solo": false,
+                    "type": "Bell",
+                    "width": 4.0
+                }
+            },
+            "right": {
+                "band0": {
+                    "frequency": 2500.0,
+                    "gain": 3.75,
+                    "mode": "RLC (BT)",
+                    "mute": false,
+                    "q": 0.7,
+                    "slope": "x1",
+                    "solo": false,
+                    "type": "Bell",
+                    "width": 4.0
+                }
+            }
+        },
+        "autogain#0": {
+            "bypass": true,
+            "input-gain": 0.0,
+            "output-gain": 0.0,
+            "maximum-history": 20,
+            "reference": "Geometric Mean (MSI)",
+            "silence-threshold": -50.0,
+            "target": -20.0
+        },
+        "limiter#0": {
+            "bypass": false,
+            "input-gain": 4.0,
+            "output-gain": 0.0,
+            "mode": "Herm Thin",
+            "oversampling": "None",
+            "dithering": "None",
+            "sidechain-type": "Internal",
+            "lookahead": 1.0,
+            "attack": 1.0,
+            "release": 5.0,
+            "threshold": -1.0,
+            "gain-boost": false,
+            "stereo-link": 100.0,
+            "alr": true,
+            "alr-attack": 10.0,
+            "alr-release": 200.0,
+            "alr-knee": 6.0,
+            "alr-knee-smooth": -5.0,
+            "sidechain-preamp": 0.0
+        }
+    }
+}
