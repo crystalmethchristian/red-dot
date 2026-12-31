@@ -296,11 +296,21 @@ SUFFIX = {"off": "", "synth": "-VIRT", "mimo": "-MIMO"}
 def tame_mbc_subbass(conf: dict, mk0: float = 1.0) -> None:
     """Prevent the multiband compressor's +4 dB band-0 makeup gain from
     restoring sub-bass energy (<100 Hz) that causes cone buzz/clipping on
-    small ThinkPad laptop speakers even when the GEQ cuts it."""
+    small ThinkPad laptop speakers even when the GEQ cuts it. Also steepen
+    the existing peq band-0 high-pass to 24 dB/oct @ 110 Hz."""
     g = graph_of(conf)
     for n in g["nodes"]:
         if n["name"] == "mbc":
             n["control"]["mk_0"] = mk0
+        elif n["name"] == "peq":
+            c = n["control"]
+            c.update({
+                "ftl_0": 2, "ftr_0": 2,
+                "fml_0": 0, "fmr_0": 0,
+                "sl_0": 3, "sr_0": 3,
+                "fl_0": 110, "fr_0": 110,
+                "ql_0": 0.707, "qr_0": 0.707,
+            })
 
 
 def build(profile: str, virt: str, k, fc, tau_s, boost, angles,
