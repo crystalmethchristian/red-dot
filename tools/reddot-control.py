@@ -419,6 +419,7 @@ class RedDotControl(Gtk.ApplicationWindow):
 
         self.k_dirty = False
         self.applying = False
+        self._closing = False
         self._syncing = False
         self._pending_geq = {}
         self._vl_dirty = False
@@ -656,6 +657,36 @@ class RedDotControl(Gtk.ApplicationWindow):
         self.set_status(f"Ready · {node_s} · {n_live} live params · "
                         f"virt={self._cur_virt} · "
                         f"profile={self.profile.get_string(self.profile_dd.get_selected())}")
+
+        self.connect("close-request", self.on_close_request)
+        if self.chain_on.get_active():
+            n_chains = effect_input_count()
+            if n_chains != 1:
+                GLib.idle_add(self._auto_enable_on_open)
+
+    def _auto_enable_on_open(self):
+        if self.chain_on.get_active() and not self.applying and not self._closing:
+            self.on_apply(None)
+        return False
+
+    def on_close_request(self, _win):
+        if self._closing:
+            return False
+        self._closing = True
+        if self._debounce_id:
+            GLib.source_remove(self._debounce_id)
+            self._debounce_id = None
+        self.save_state()
+        if reddot_confs() or effect_input_count() > 0:
+            self.set_visible(False)
+            def _cleanup():
+                try:
+                    remove_chain()
+                finally:
+                    GLib.idle_add(self.get_application().quit)
+            threading.Thread(target=_cleanup, daemon=True).start()
+            return True
+        return False
 
     # -- state --
     def load_state(self):
@@ -982,7 +1013,9 @@ def main():
             super().__init__(application_id="org.reddot.control")
 
         def do_activate(self):
-            win = RedDotControl(self)
+            win = self.get_active_window()
+            if win is None:
+                win = RedDotControl(self)
             win.present()
 
     sys.exit(RedDotApp().run(sys.argv))
