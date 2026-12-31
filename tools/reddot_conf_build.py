@@ -197,6 +197,11 @@ def apply_geq(conf: dict, band_gains_db=None, bypass: bool = False) -> None:
     g = graph_of(conf)
     geq = next(n for n in g["nodes"] if n["name"] == "geq")
     ctl = geq["control"]
+    if bypass or band_gains_db is None:
+        ctl["g_in"] = 1.0
+    else:
+        max_pos_db = max(0.0, max(band_gains_db))
+        ctl["g_in"] = round(db_to_lin(-max_pos_db), 6)
     for i in range(GEQ_BANDS):
         if bypass or band_gains_db is None:
             lin = 1.0
