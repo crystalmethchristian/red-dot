@@ -315,8 +315,10 @@ def live_control_values(node_id):
         return {}
     vals = _enum_params_once(node_id)
     tries = 0
-    while tries < 4 and not (any(k.startswith("geq:") for k in vals)
-                             or any(k.startswith("virt:") for k in vals)):
+    while tries < 4 and (
+        not any(k.startswith("geq:") for k in vals)
+        or vals.get("virt:g_out") == 0.0
+    ):
         tries += 1
         time.sleep(0.7)
         vals = _enum_params_once(node_id)
@@ -609,8 +611,10 @@ class RedDotControl(Gtk.ApplicationWindow):
         self.scale_virt.set_hexpand(True)
         self.scale_virt.add_css_class("hsl")
         lv = self._live.get("virt:g_out")
-        if lv is None:
+        if lv is None or lv <= 0.0005:
             lv = state.get("virt_level", 1.0)
+        if lv is None or float(lv) <= 0.0005:
+            lv = 1.0
         self.scale_virt.set_value(round(float(lv), 3))
         self.scale_virt.connect("value-changed", self.on_virt_level)
         vrow2.append(self.scale_virt)
@@ -921,7 +925,7 @@ class RedDotControl(Gtk.ApplicationWindow):
                 if v is not None and v > 0.0005:
                     s.set_value(round(lin_to_db(v), 2))
         lv = self._live.get("virt:g_out")
-        if lv is not None:
+        if lv is not None and lv > 0.0005:
             self.scale_virt.set_value(round(lv, 3))
         self._syncing = False
         self._update_band_labels()
