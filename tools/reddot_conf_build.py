@@ -293,6 +293,16 @@ def virt_mimo(conf: dict, g_out: float = 1.0, ir_path: Path = None) -> None:
 SUFFIX = {"off": "", "synth": "-VIRT", "mimo": "-MIMO"}
 
 
+def tame_mbc_subbass(conf: dict, mk0: float = 1.0) -> None:
+    """Prevent the multiband compressor's +4 dB band-0 makeup gain from
+    restoring sub-bass energy (<100 Hz) that causes cone buzz/clipping on
+    small ThinkPad laptop speakers even when the GEQ cuts it."""
+    g = graph_of(conf)
+    for n in g["nodes"]:
+        if n["name"] == "mbc":
+            n["control"]["mk_0"] = mk0
+
+
 def build(profile: str, virt: str, k, fc, tau_s, boost, angles,
           geq_on: bool, band_gains_db, out: Path, ir_dir: Path,
           virt_gain: float = 1.0) -> dict:
@@ -306,6 +316,7 @@ def build(profile: str, virt: str, k, fc, tau_s, boost, angles,
         shutil.copy2(str(src_ir), str(ir))
     set_profile(conf, profile, ir, SUFFIX[virt])
     apply_geq(conf, band_gains_db, bypass=not geq_on)
+    tame_mbc_subbass(conf, 1.0)
     if virt == "synth":
         kk = derive_k(boost) if k is None else k
         tt = derive_tau_s(angles[1]) if tau_s is None else tau_s
