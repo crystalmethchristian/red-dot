@@ -250,7 +250,7 @@ def virt_synth(conf: dict, ir_path: Path, g_out: float = 1.0) -> None:
         "config": {"filename": str(ir_path), "channel": 0, "gain": 1},
     })
     g["nodes"].append({"type": "lv2", "name": "virt", "plugin": MIXER_URN,
-                       "control": mixer_control(1.0, [1.0, 1.0, 0.0, 0.0], g_out)})
+                       "control": mixer_control(0.78, [0.78, 0.78, 0.0, 0.0], g_out)})
     g["links"] += [
         {"output": "reg:out_l", "input": "conv_xf_rl:In"},
         {"output": "reg:out_r", "input": "conv_xf_lr:In"},

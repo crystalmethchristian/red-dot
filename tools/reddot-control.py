@@ -63,9 +63,11 @@ GEQ_FREQS = [47, 141, 234, 328, 469, 656, 844, 1031, 1313, 1688,
 K_SCALE = 0.7  # k = 0.7 * boost/96 (Stage-3 mapping; 48 -> 0.35)
 DEBOUNCE_MS = 220
 
-# Laurie's Runtime.xml personalize/user1 curve (dB), the base GEQ defaults.
-LAURIE = [3.44, 3.94, 4.44, 3.75, 3.06, 2.19, 1.38, 0.75, 0.13, -0.25,
-          -0.63, -0.06, 0.50, 1.25, 2.06, 2.56, 3.06, 3.56, 4.06, 4.06]
+# Default speaker-safe spatial/Dolby curve (dB) — rolls off sub-bass that
+# causes excursion distortion on ThinkPad laptop speakers while keeping
+# warm upper-bass and airy highs.
+LAURIE = [-6.00, -2.50, 0.50, 1.20, 1.50, 1.20, 0.80, 0.50, 0.00, -0.25,
+          -0.63, -0.06, 0.50, 1.25, 2.06, 2.56, 3.06, 3.30, 3.50, 3.50]
 
 VIRT_LABELS = [("off", "Off"), ("mimo", "MIMO (measured)"), ("synth", "Synth (crossfeed)")]
 
